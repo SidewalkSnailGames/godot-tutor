@@ -129,11 +129,16 @@ Chapters are taken in order. Each is tried by real beginners before the next one
 
 | Chapter | What they learn | What Check verifies |
 |---|---|---|
+| 0. Setup check | Installing Godot, Git and Blender comes first, from the README's "Getting started" (the panel cannot run before Godot is installed). This chapter confirms the tools work | Git and Blender found and recent enough (`git --version`, Blender path and version); Godot version |
 | 1-5 (done) | Game dev ideas, editor tour, nodes and scenes, first script, node paths | Questions, scene tree, script output |
 | 6. Input and movement | Moving a character with WASD | Headless run: pressing right moves it right |
 | 7. Collision and signals | Areas, bodies, `body_entered` | Signal connected and firing |
 | 8. Blender basics | Moving around, modelling a simple prop, exporting `.glb` | Headless Blender: object named, polygon limit, scale applied, file exported |
 | 9. Prop into Godot | Importing the `.glb`, adding collision | Prop in the scene with a collision shape |
+| 10. Git basics | Commit, branch, merge, push and a pull request, on a practice copy | Git state on a pretend remote on the member's own computer (nothing reaches GitHub): commits, branch, merge look right |
+
+- **README "Getting started"** (write before chapter 0): make a GitHub account; install Godot 4.7, Git and Blender (with links and the options to pick); clone this repo; open it in Godot and enable the plugin. Written for absolute beginners, like the chapters.
+- Chapter 10 stays general (plain `git` commands). A project may add its own workflow chapter on top, in its `res://lessons/`.
 
 - Checks may inspect: the open scene's nodes, project files, the game run headless, and Blender files (`blender --background file.blend --python check.py`).
 - Node-path puzzles take their trees from real `.tscn` files, not screenshots.
