@@ -108,6 +108,6 @@ flowchart LR
 - Lesson 3, step 3 (`path-to-navagent`) asked for a GDScript path. It needed *script* and *attach* (lesson 4) and `$`, `get_node()` and `..` (lesson 5). It is now `children-follow`, a choice about what happens to `NavAgent` if `Ghost` is deleted. That step prepares *branch* for step 4. Lesson 5's `up-and-over` already tests the same path skill.
 - Lesson 2 used *node* (Scene panel, `select-lantern`, "Select a node and press F") without defining it. Its intro now gives a short definition.
 - Lesson 3 used *branch* ("Save Branch as Scene") without defining it. `save-ghost-scene` now defines it.
-- Lesson 4 told members to replace `pass` without saying what it is, and did not say what the quotes in `print("Hello, Beetle!")` do. `hello-ready` now explains both.
+- Lesson 4 told members to replace `pass` without saying what it is, and did not say what the quotes in `print("Hello, Snail!")` do. `hello-ready` now explains both.
 - Lesson 5 accepted `get_node()` answers but never taught `get_node()`, and used *returns* without explaining it. Its intro now covers both.
 - Lesson 3 never taught moving a node, and its scene had nothing visible. It now has `move-player` (position, Move tool, Transform), and the scene shows a floor, a capsule and a sphere. "Children go with their parent" is seen by moving `Player` before `children-follow` asks about it.

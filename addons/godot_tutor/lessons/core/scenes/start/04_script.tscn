@@ -4,9 +4,9 @@
 
 [node name="Garden" type="Node3D"]
 
-[node name="Beetle" type="Node3D" parent="."]
+[node name="Snail" type="Node3D" parent="."]
 
-[node name="Shell" type="MeshInstance3D" parent="Beetle"]
+[node name="Shell" type="MeshInstance3D" parent="Snail"]
 mesh = SubResource("SphereMesh_shell")
 
 [node name="Camera3D" type="Camera3D" parent="."]

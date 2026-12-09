@@ -11,12 +11,12 @@ Open the project in Godot 4.7 with the Godot Tutor panel visible.
 - Lesson 5, tree picture: in lesson 5, steps with a tree show the node tree in monospace above the text. After **Access as Unique Name** on `ScoreLabel` and Ctrl+S (the picture reads the saved file), the `unique-path` picture shows `%ScoreLabel`.
 - Lesson 3, `move-player`: open `03_nodes.tscn`. You should see a floor, a capsule (Player) and a sphere (Enemy) to its right. Click **Check** before moving: it says Player has not moved yet. Select `Player`, press W, drag the red arrow: watch Position x change in the Inspector. The capsule and Flashlight move too. Click **Check**: it passes. Undo, select `MeshInstance3D` under Player, move it, **Check**: it says you moved MeshInstance3D, not Player.
 - Lesson 3, `save-ghost-scene` and `reuse-ghost`: do both steps as written. Both pass.
-- Lesson 4, `attach-script`: attach the script with the defaults. **Check** passes and `addons/godot_tutor/lessons/core/scenes/beetle.gd` exists.
+- Lesson 4, `attach-script`: attach the script with the defaults. **Check** passes and `addons/godot_tutor/lessons/core/scenes/snail.gd` exists.
 - Lesson 4, `hello-ready`: click **Check**. The panel shows "Running your scene…" for a moment, then the result.
-- Lesson 4, unsaved-script guard: edit `beetle.gd` (add `print("Hello, Beetle!")`), do NOT press Ctrl+S, click **Check**. It says "Save your script first (Ctrl+S), then click Check again." Save, **Check** again: it passes.
+- Lesson 4, unsaved-script guard: edit `snail.gd` (add `print("Hello, Snail!")`), do NOT press Ctrl+S, click **Check**. It says "Save your script first (Ctrl+S), then click Check again." Save, **Check** again: it passes.
 - Lesson 4, `tick-process`: add `print("tick")` to `_process`, save, **Check** passes.
 - Reset: in lesson 4, click **Reset lesson**. A dialog asks "Start this lesson again?" Cancel changes nothing.
-- Reset: click **Reset lesson** and OK. Progress clears, `beetle.gd` is deleted from FileSystem, and `04_script.tscn` has no script on `Beetle` (reloaded if it was open).
+- Reset: click **Reset lesson** and OK. Progress clears, `snail.gd` is deleted from FileSystem, and `04_script.tscn` has no script on `Snail` (reloaded if it was open).
 - Reset (lesson 3): after saving a ghost scene, **Reset lesson** and OK. `ghost.tscn` is gone and `03_nodes.tscn` is back to `Enemy`.
 - Lesson 2, `look-around`: try each 3D view control the step lists, once with a mouse (default Navigation Scheme "Godot") and once on a touchpad with "Tablet/Trackpad". Note any that do not work as written.
 - Lesson reopen: open lesson 3 from the dropdown, close and reopen the editor. The panel opens lesson 3 (the last one you opened), even if lesson 1 is not finished. Choose **Reset lesson** and OK: it still stays on lesson 3.

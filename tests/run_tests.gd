@@ -485,7 +485,7 @@ func _test_scene_runner() -> void:
 	var ok := SceneRunner.run_scene("res://tests/fixtures/runner_ok.tscn", 10)
 	expect(ok["ok"], "runner ok exit: %s" % str(ok["exit_code"]))
 	var lines: PackedStringArray = String(ok["output"]).split("\n")
-	expect(lines.has("Hello, Beetle!"), "runner output has hello: " + str(ok["output"]))
+	expect(lines.has("Hello, Snail!"), "runner output has hello: " + str(ok["output"]))
 	var ticks := 0
 	for l in lines:
 		if l.strip_edges() == "tick":
@@ -570,7 +570,7 @@ func _test_all_lessons() -> void:
 	for step: Dictionary in lesson3["steps"]:
 		ids.append(step["id"])
 	expect_eq(ids, ["add-flashlight", "move-player", "rename-ghost", "children-follow", "save-ghost-scene", "reuse-ghost", "use-children", "use-position", "use-branch-scene"], "03 step ids")
-	expect_eq(Loader.load_file("res://addons/godot_tutor/lessons/core/04_first_script.md")["cleanup"], ["res://addons/godot_tutor/lessons/core/scenes/beetle.gd"], "04 cleanup")
+	expect_eq(Loader.load_file("res://addons/godot_tutor/lessons/core/04_first_script.md")["cleanup"], ["res://addons/godot_tutor/lessons/core/scenes/snail.gd"], "04 cleanup")
 
 
 func _lesson_step(file: String, id: String) -> Dictionary:
@@ -693,27 +693,27 @@ func _test_script_checks() -> void:
 	var script := GDScript.new()
 	script.source_code = "extends Node3D\n"
 	script.reload()
-	garden.get_node("Beetle/Shell").set_script(script)
+	garden.get_node("Snail/Shell").set_script(script)
 	_fail_with(AttachScript.run(garden, {}), "script is on Shell", "attach wrong node")
-	garden.get_node("Beetle/Shell").set_script(null)
-	garden.get_node("Beetle").set_script(script)
+	garden.get_node("Snail/Shell").set_script(null)
+	garden.get_node("Snail").set_script(script)
 	expect(AttachScript.run(garden, {})["passed"], "attach passes")
-	_fail_with(AttachScript.run(null, {}), "no node named Beetle", "attach null scene")
+	_fail_with(AttachScript.run(null, {}), "no node named Snail", "attach null scene")
 	garden.free()
 
-	expect(HelloReady.run(null, _ctx("Godot Engine v4\nHello, Beetle!\n"))["passed"], "hello passes")
-	expect(HelloReady.run(null, _ctx("  Hello, Beetle!  \r\n"))["passed"], "hello passes trimmed")
-	var r := HelloReady.run(null, _ctx("hello beetle\n"))
+	expect(HelloReady.run(null, _ctx("Godot Engine v4\nHello, Snail!\n"))["passed"], "hello passes")
+	expect(HelloReady.run(null, _ctx("  Hello, Snail!  \r\n"))["passed"], "hello passes trimmed")
+	var r := HelloReady.run(null, _ctx("hello snail\n"))
 	_fail_with(r, "Check the spelling and capitals", "hello close")
 	_fail_with(HelloReady.run(null, _ctx("tick\n")), "Did you save your script (Ctrl+S)?", "hello nothing")
-	_fail_with(HelloReady.run(null, _ctx("")), "Nothing printed Hello, Beetle!", "hello empty")
-	_fail_with(HelloReady.run(null, _ctx("ok\nSCRIPT ERROR: Parse Error: oops\n   at: x\nHello, Beetle!")), "SCRIPT ERROR: Parse Error: oops", "hello script error")
+	_fail_with(HelloReady.run(null, _ctx("")), "Nothing printed Hello, Snail!", "hello empty")
+	_fail_with(HelloReady.run(null, _ctx("ok\nSCRIPT ERROR: Parse Error: oops\n   at: x\nHello, Snail!")), "SCRIPT ERROR: Parse Error: oops", "hello script error")
 	_fail_with(HelloReady.run(null, _ctx("Parse Error: Expected \")\"\n")), "Parse Error: Expected", "hello parse error")
 
 	expect(TickProcess.run(null, _ctx("tick\ntick\ntick\n"))["passed"], "tick passes with 3")
 	expect(TickProcess.run(null, _ctx("x\n" + "tick\n".repeat(9)))["passed"], "tick passes with 9")
-	_fail_with(TickProcess.run(null, _ctx("Hello, Beetle!\n")), "No tick was printed", "tick none")
-	_fail_with(TickProcess.run(null, _ctx("Hello, Beetle!\n")), "Did you save your script (Ctrl+S)?", "tick none save hint")
+	_fail_with(TickProcess.run(null, _ctx("Hello, Snail!\n")), "No tick was printed", "tick none")
+	_fail_with(TickProcess.run(null, _ctx("Hello, Snail!\n")), "Did you save your script (Ctrl+S)?", "tick none save hint")
 	_fail_with(TickProcess.run(null, _ctx("tick\n")), "only 1 time", "tick once")
 	_fail_with(TickProcess.run(null, _ctx("tick\n")), "_ready()", "tick once mentions _ready")
 	_fail_with(TickProcess.run(null, _ctx("SCRIPT ERROR: bad\ntick\ntick\ntick")), "SCRIPT ERROR: bad", "tick script error")

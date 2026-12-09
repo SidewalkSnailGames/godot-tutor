@@ -1,15 +1,15 @@
 [gd_scene load_steps=3 format=3]
 
-[ext_resource type="Script" path="res://tests/fixtures/beetle_solved.gd" id="1"]
+[ext_resource type="Script" path="res://tests/fixtures/snail_solved.gd" id="1"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_shell"]
 
 [node name="Garden" type="Node3D"]
 
-[node name="Beetle" type="Node3D" parent="."]
+[node name="Snail" type="Node3D" parent="."]
 script = ExtResource("1")
 
-[node name="Shell" type="MeshInstance3D" parent="Beetle"]
+[node name="Shell" type="MeshInstance3D" parent="Snail"]
 mesh = SubResource("SphereMesh_shell")
 
 [node name="Camera3D" type="Camera3D" parent="."]

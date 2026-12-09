@@ -2,4 +2,4 @@ extends Node3D
 
 
 func _ready() -> void:
-	print("Hello, Beetle!"
+	print("Hello, Snail!"
